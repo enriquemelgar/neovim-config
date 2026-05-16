@@ -1,0 +1,32 @@
+return {
+  "nvimtools/none-ls.nvim",
+  dependencies = {
+    "nvimtools/none-ls-extras.nvim",
+  },
+  config = function()
+    local null_ls = require("null-ls")
+    null_ls.setup({
+      sources = {
+        null_ls.builtins.formatting.stylua.with({
+          -- Pass CLI arguments to force 2 spaces instead of the default 4 or tabs
+          extra_args = { "--indent-type", "Spaces", "--indent-width", "2" },
+        }),
+        -- null_ls.builtins.formatting.spell,
+
+        -- Typescript/Javascript --
+         -- require("none-ls.diagnostics.eslint"),
+        require("none-ls.diagnostics.eslint_d"),
+        null_ls.builtins.formatting.prettierd.with({
+          filetypes = {
+            "typescript",
+            "react",
+            "tailwindcss",
+          },
+        }),
+      },
+    })
+    vim.keymap.set("n", "<leader>gf", vim.lsp.buf.format, {})
+    vim.keymap.set("n", "<leader>gd", vim.lsp.buf.type_definition, {})
+    vim.keymap.set("n", "<leader>ge", vim.diagnostic.open_float, {})
+  end,
+}
