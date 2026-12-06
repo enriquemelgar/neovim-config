@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Neovim temporary and session files
+*.swp
+*.swo
+*.swn
+*~
+.netrwhist
+Session.vim
+
+# Neovim runtime state (usually stored outside this repository)
+shada/
+spell/
+
+# Editor and local-project metadata
+.vscode/
+.idea/
+
+# Local caches and generated files
+.cache/
+*.log
+
+# RPIV-generated investigation artifacts
+.rpiv/
