@@ -4,6 +4,7 @@ return {
   opts = {
     preset = "classic",
     spec = {
+      { "<leader>b", group = "Buffers" },
       { "<leader>e", group = "Explorer" },
       { "<leader>f", group = "Telescope" },
       { "<leader>g", group = "LSP / JJ" },

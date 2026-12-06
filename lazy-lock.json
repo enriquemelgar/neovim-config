@@ -1,6 +1,7 @@
 {
   "async.nvim": { "branch": "main", "commit": "028d843a892b4920d8306216369aeee9fbcebae5" },
   "blink.cmp": { "branch": "main", "commit": "78336bc89ee5365633bcf754d93df01678b5c08f" },
+  "bufferline.nvim": { "branch": "main", "commit": "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3" },
   "hunk.nvim": { "branch": "master", "commit": "0c75192802f2a12020155cdb92a0f7b723cef499" },
   "jj-conflict.nvim": { "branch": "main", "commit": "ad91bf2c93578915645ca8bf70733f48516fe467" },
   "jj.nvim": { "branch": "main", "commit": "a3ca5ee11c36ac81794e9e8480309b139bd75113" },
