@@ -32,7 +32,7 @@ function M.setup()
     end,
   })
 
-  vim.lsp.enable({ "clangd", "typescript", "tailwindcss" })
+  vim.lsp.enable({ "clangd", "lua_ls", "typescript", "tailwindcss" })
 end
 
 return M
