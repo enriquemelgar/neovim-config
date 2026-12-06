@@ -1,50 +1,91 @@
 return {
-  "mrdwarf7/lazyjui.nvim",
-  dependencies = {
-    "nvim-lua/plenary.nvim",
-  },
-  keys = {
-    {
-      -- Default is <Leader>jj
-      -- An example of a custom mapping to open the interface
-      "<Leader>jj",
-      function()
-        require("lazyjui").open()
-      end,
-    },
-  },
-  -- You can also simply pass `opts = true` or `opts = {}` and the default options will be used
-  ---@type lazyjui.Opts
-  opts = {
-    -- Optionally (default):
-    border = {
-      chars = { "", "", "", "", "", "", "", "" }, -- either set all to empty to remove the entire outer border (or nil/{})
-      -- Use custom set of border chars (must be 8 long)
-      -- border_chars = { "╭", "─", "╮", "│", "╯", "─", "╰", "│" }
-      thickness = 0, -- This handles the border of the 'outer' window it's nested inside, generally this is invisible
-      -- See `:h nvim_win_set_hl_ns()` and associated docs for more details
-      -- previous option was: "FloatBorder:LazyJuiBorder,NormalFloat:LazyJuiFloat", -- up to you how to set
-      winhl_str = "",
-    },
+  "julienvincent/hunk.nvim",
+  cmd = { "HunkDiffView", "HunkDiffEditor" },
+  config = function()
+    require("hunk").setup({
+      keys = {
+        global = {
+          quit = { "q" },
+          accept = { "<leader><Cr>" },
+          -- In float mode this toggles the tree open/closed; in split mode it focuses it
+          focus_tree = { "<leader>ht" },
+        },
 
-    -- The below options will now produce a warning advising to use the above syntax instead.
-    -- they'll work for a while; but note that the internal mapping will be removed in the future.
-    ---@deprecated use 'opts.border.chars' instead
-    -- border_chars = {},
-    ---@deprecated use 'opts.border.thickness' instead
-    -- border_thickness = 0,
-    ---@deprecated use 'opts.border.winhl_str' instead
-    -- border_winhl_str = "FloatBorder:LazyJuiBorder,NormalFloat:LazyJuiFloat",
+        tree = {
+          expand_node = { "l", "<Right>" },
+          collapse_node = { "h", "<Left>" },
 
-    -- Support for custom command pass-through
-    -- In this example, we use the revset `all()` command
-    --
-    -- Will default to just `jjui`
-    cmd = { "jjui" },
-    height = 0.8, -- default is 0.8,
-    width = 0.9, -- default is 0.9,
-    winblend = 0, -- default is 0 (fully opaque). Set to 100 for fully transparent (not recommended though).
-    -- hide_only = false, -- This is **experimental** and is subject to changing, currently not available
-    use_default_keymaps = true, -- setting this to false will result in no default mappings at all
-  },
+          open_file = { "<Cr>" },
+
+          toggle_file = { "a" },
+        },
+
+        diff = {
+          toggle_hunk = { "A" },
+          toggle_line = { "a" },
+          -- This is like toggle_line but it will also toggle the line on the other
+          -- 'side' of the diff.
+          toggle_line_pair = { "s" },
+
+          prev_hunk = { "[h" },
+          next_hunk = { "]h" },
+
+          -- Jump between the left and right diff view
+          toggle_focus = { "<Tab>" },
+        },
+      },
+
+      ui = {
+        tree = {
+          -- Mode can be `nested`, `flat`, or `compact`
+          mode = "nested",
+          -- Width of the tree (or float). 0 < n <= 1 = fraction of editor width, n > 1 = columns
+          width = 35,
+          -- When true the file tree opens as a floating window instead of a fixed split
+          use_float = false,
+          float = {
+            -- Height of the floating window.
+            -- 0 < n <= 1 = fraction of editor height, n > 1 = lines
+            height = 1.0,
+            -- Border style: nil, "rounded", "single", "double", "solid", "shadow", "none",
+            -- or a custom array of border characters (see nui.popup docs).
+            -- nil: use value of vim.o.winborder
+            border = nil,
+            -- Where to place the float: "left", "right", or "center"
+            -- left/right are top-aligned; center is fully centered
+            position = "left",
+            -- Padding inside the float border: top/right/bottom/left
+            padding = { left = 1, right = 1 },
+            -- Keys to close the floating tree
+            close = { "<Esc>" },
+          },
+        },
+        --- Can be either `vertical` or `horizontal`
+        layout = "vertical",
+        --- Show a confirmation before quitting
+        confirm_before_quit = false,
+      },
+
+      icons = {
+        enable_file_icons = true,
+
+        selected = "󰡖",
+        deselected = "",
+        partially_selected = "󰛲",
+
+        folder_open = "",
+        folder_closed = "",
+
+        expanded = "",
+        collapsed = "",
+      },
+      -- Called right after each window and buffer are created.
+      hooks = {
+        ---@param _context { buf: number, win: number, tree: NuiTree, opts: table }
+        on_tree_mount = function(_context) end,
+        ---@param _context { buf: number, win: number }
+        on_diff_mount = function(_context) end,
+      },
+   }) -- optional
+  end,
 }

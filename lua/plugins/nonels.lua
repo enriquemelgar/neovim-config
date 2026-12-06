@@ -25,8 +25,8 @@ return {
         }),
       },
     })
-    vim.keymap.set("n", "<leader>gf", vim.lsp.buf.format, {})
-    vim.keymap.set("n", "<leader>gd", vim.lsp.buf.type_definition, {})
-    vim.keymap.set("n", "<leader>ge", vim.diagnostic.open_float, {})
+    vim.keymap.set("n", "<leader>gf", vim.lsp.buf.format, { desc = "Format buffer" })
+    vim.keymap.set("n", "<leader>gd", vim.lsp.buf.type_definition, { desc = "Go to type definition" })
+    vim.keymap.set("n", "<leader>ge", vim.diagnostic.open_float, { desc = "Open diagnostic float" })
   end,
 }

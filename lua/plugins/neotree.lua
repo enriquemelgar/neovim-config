@@ -6,9 +6,11 @@ return {
 			"nvim-lua/plenary.nvim",
 			"MunifTanjim/nui.nvim",
 			"nvim-tree/nvim-web-devicons",
+			"Cretezy/neo-tree-jj.nvim",
 		},
 		config = function()
 			vim.keymap.set("n", "<leader>e", "<Cmd>Neotree toggle reveal<CR>", { desc = "Toggle and reveal file" })
+			vim.keymap.set("n", "<leader>ej", "<Cmd>Neotree jj toggle<CR>", { desc = "Toggle JJ status" })
 			require("neo-tree").setup({
 				close_if_last_window = false, -- Close Neo-tree if it is the last window left in the tab
 				popup_border_style = "NC", -- or "" to use 'winborder' on Neovim v0.11+
@@ -17,7 +19,16 @@ return {
 				},
 				enable_git_status = true,
 				enable_diagnostics = true,
-				open_files_do_not_replace_types = { "terminal", "trouble", "qf" }, -- when opening files, do not use windows containing these filetypes or buftypes
+				sources = { "filesystem", "buffers", "git_status", "jj" },
+				source_selector = {
+					sources = {
+						{ source = "filesystem" },
+						{ source = "buffers" },
+						{ source = "git_status" },
+						{ display_name = "󰊢 JJ", source = "jj" },
+					},
+				},
+				open_files_do_not_replace_types = { "terminal", "trouble", "qf", "neo-tree" }, -- keep the tree window when opening files
 				open_files_using_relative_paths = false,
 				sort_case_insensitive = false, -- used when sorting files and directories in the tree
 				sort_function = nil, -- use a custom function for sorting files and directories in the tree
@@ -248,7 +259,7 @@ return {
 					-- "open_current",  -- netrw disabled, opening a directory opens within the
 					-- window like netrw would, regardless of window.position
 					-- "disabled",    -- netrw left alone, neo-tree does not handle opening dirs
-					use_libuv_file_watcher = false, -- This will use the OS level file watchers to detect changes
+					use_libuv_file_watcher = true, -- Detect files created, removed, or changed outside Neovim
 					-- instead of relying on nvim autocmd events.
 					window = {
 						mappings = {

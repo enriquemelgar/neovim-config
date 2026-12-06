@@ -11,7 +11,7 @@ vim.keymap.set("v", "<", "<gv", { desc = "Unindent and keep selection" })
 vim.keymap.set("v", ">", "<gv", { desc = "Unindent and keep selection" })
 
 -- LSP keymaps --
-vim.keymap.set('n', '<leader>od', vim.diagnostic.open_float)
+vim.keymap.set('n', '<leader>od', vim.diagnostic.open_float, { desc = "Open diagnostic float" })
 
 vim.keymap.set("n", "<leader>sv", ":vsplit<CR>", { desc = "Split window vertically" })
 vim.keymap.set("n", "<leader>sh", ":split<CR>", { desc = "Split window horizontally" })
