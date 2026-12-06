@@ -19,8 +19,12 @@ return {
         null_ls.builtins.formatting.prettierd.with({
           filetypes = {
             "typescript",
-            "react",
-            "tailwindcss",
+            "typescriptreact",
+            "javascript",
+            "javascriptreact",
+            "css",
+            "html",
+            "json",
           },
         }),
       },
