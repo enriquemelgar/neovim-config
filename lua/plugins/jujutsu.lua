@@ -81,10 +81,8 @@ return {
       },
       -- Called right after each window and buffer are created.
       hooks = {
-        ---@param _context { buf: number, win: number, tree: NuiTree, opts: table }
-        on_tree_mount = function(_context) end,
-        ---@param _context { buf: number, win: number }
-        on_diff_mount = function(_context) end,
+        on_tree_mount = function() end,
+        on_diff_mount = function() end,
       },
    }) -- optional
   end,
