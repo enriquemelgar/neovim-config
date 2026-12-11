@@ -4,7 +4,8 @@ return {
   lazy = false,
   opts = {
     keymap = {
-      preset = "default",
+      -- Accept the selected completion with Enter; otherwise insert a newline.
+      preset = "enter",
     },
     completion = {
       documentation = { auto_show = true },
