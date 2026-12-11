@@ -32,7 +32,25 @@ function M.setup()
     end,
   })
 
-  vim.lsp.enable({ "clangd", "lua_ls", "typescript", "tailwindcss" })
+  -- Neovim's native LSP setup does not provide :LspRestart (nvim-lspconfig does).
+  vim.api.nvim_create_user_command("LspRestart", function()
+    local bufnr = vim.api.nvim_get_current_buf()
+    local clients = vim.lsp.get_clients({ bufnr = bufnr })
+    local configs = {}
+
+    for _, client in ipairs(clients) do
+      table.insert(configs, vim.deepcopy(client.config))
+      client:stop(true)
+    end
+
+    vim.defer_fn(function()
+      for _, config in ipairs(configs) do
+        vim.lsp.start(config, { bufnr = bufnr })
+      end
+    end, 100)
+  end, { desc = "Restart LSP clients for the current buffer" })
+
+  vim.lsp.enable({ "clangd", "lua_ls", "rust_analyzer", "typescript", "tailwindcss" })
 end
 
 return M

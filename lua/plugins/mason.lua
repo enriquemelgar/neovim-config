@@ -16,6 +16,7 @@ return -- 1. Mason to easily download and manage external CLI tools like stylua
           "kotlin-lsp",
           "lua-language-server",
           "tailwindcss-language-server",
+          "rust-analyzer",
         },
         auto_update = false,
         run_on_start = true,
